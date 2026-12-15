@@ -15,9 +15,27 @@
             ['O', 'O', 'X']
         ];
 */
-function validateMove(move, board) {
-    // Implement this at the end if you have time, otherwise you can help your teammates!
+export function validateMove(move, board) {
+  const coordinates = move.split(",");
+  const row = Number(coordinates[0]);
+  const column = Number(coordinates[1]);
+  if (coordinates.length !== 2) {
+    return false;
+  }
+  if (
+    Number.isInteger(row) &&
+    Number.isInteger(column) &&
+    row > 0 &&
+    row <= 3 &&
+    column > 0 &&
+    column <= 3 &&
+    board[row - 1][column - 1] === "_"
+  ) {
     return true;
+  } else {
+    console.log("Try again, move not valid");
+    return false;
+  }
 }
 
 /*
@@ -32,5 +50,14 @@ function validateMove(move, board) {
             - Return true
 */
 export function makeMove(board, move, player) {
+  if (validateMove(move, board) === false) {
     return false;
+  }
+  const coordinates = move.split(",");
+  const row = Number(coordinates[0]) - 1;
+  const column = Number(coordinates[1]) - 1;
+
+  board[row][column] = player;
+
+  return true;
 }
