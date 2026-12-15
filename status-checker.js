@@ -87,8 +87,11 @@ export function isGameOver(board) {
     return true;
   }
 
+  console.log("Current board:", board);
+  console.log("No moves left:", checkIfNoMovesLeft(board));
+
   if (checkIfNoMovesLeft(board)) {
-    console.log("Game Over - It\s a tie!\n");
+    console.log("Game Over - It's a tie!\n");
     return true;
   }
 
